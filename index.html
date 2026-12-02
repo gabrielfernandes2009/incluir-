@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incluir+ — Apoio Inteligente e Acessível para PCD, Pais e Cuidadores</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+    
+    <!-- Fontes altamente legíveis: Atkinson Hyperlegible (desenvolvida pelo Braille Institute) e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Atkinson Hyperlegible"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            deep: '#0F3D5E',
+                            teal: '#0D9488',
+                            tealLight: '#CCFBF1',
+                            bg: '#F8FAFC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-200 selection:text-slate-900">
+
+    <!-- Link de Pular para o Conteúdo Principal (Acessibilidade por Teclado) -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- Região de anúncios para leitores de tela -->
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Container de Notificações (Toast) acessível - sem uso de alert() -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none" aria-live="assertive"></div>
+
+    <!-- =========================================================
+         1. BARRA DE ACESSIBILIDADE FIXA NO TOPO
+         ========================================================= -->
+    <header class="sticky top-0 z-40 bg-brand-deep text-white shadow-md border-b border-slate-700/50 hc-surface" role="banner">
+        <div class="max-w-6xl mx-auto px-4 py-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Logo e Identidade -->
+                <div class="flex items-center gap-2.5">
+                    <img src="assets/logo.png" alt="Logo Incluir+" class="w-12 h-12 rounded-xl object-contain shrink-0 bg-white p-0.5 shadow-sm">
+                    <div>
+                        <span class="text-xl font-bold tracking-tight block leading-none hc-accent-text">Incluir+</span>
+                        <span class="text-xs text-teal-200 hc-text-muted">Acessibilidade & Apoio Inteligente</span>
+                    </div>
+                </div>
+
+                <!-- Controles de Acessibilidade -->
+                <nav aria-label="Barra de ferramentas de acessibilidade" class="flex flex-wrap items-center gap-2">
+                    <!-- Controle de Fonte -->
+                    <div class="flex items-center bg-slate-800/70 rounded-xl p-1 border border-slate-600/60 hc-card" role="group" aria-label="Tamanho da fonte">
+                        <button id="btn-font-dec" type="button" onclick="changeFontSize(-10)" aria-label="Diminuir tamanho da fonte" title="Diminuir fonte (A-)"
+                            class="px-2.5 py-1.5 text-sm font-bold rounded-lg hover:bg-slate-700 transition-colors hc-btn-secondary">
+                            A-
+                        </button>
+                        <button id="btn-font-reset" type="button" onclick="resetFontSize()" aria-label="Restaurar tamanho padrão da fonte" title="Tamanho padrão"
+                            class="px-2.5 py-1.5 text-sm font-bold rounded-lg hover:bg-slate-700 transition-colors mx-0.5 hc-btn-secondary">
+                            A
+                        </button>
+                        <button id="btn-font-inc" type="button" onclick="changeFontSize(10)" aria-label="Aumentar tamanho da fonte" title="Aumentar fonte (A+)"
+                            class="px-2.5 py-1.5 text-sm font-bold rounded-lg hover:bg-slate-700 transition-colors hc-btn-secondary">
+                            A+
+                        </button>
+                    </div>
+
+                    <!-- Alto Contraste -->
+                    <button id="btn-contrast" type="button" onclick="toggleHighContrast()" aria-pressed="false"
+                        class="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600/60 transition-all hc-btn-secondary">
+                        <span aria-hidden="true">◐</span>
+                        <span>Alto Contraste</span>
+                    </button>
+
+                    <!-- Leitura Fácil -->
+                    <button id="btn-easy-reading" type="button" onclick="toggleEasyReading()" aria-pressed="false"
+                        class="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600/60 transition-all hc-btn-secondary">
+                        <span aria-hidden="true">📖</span>
+                        <span>Leitura Fácil</span>
+                    </button>
+
+                    <!-- Leitura Automática em Voz Alta -->
+                    <button id="btn-auto-speak" type="button" onclick="toggleAutoSpeak()" aria-pressed="false"
+                        class="flex items-center gap-1.5 px-3 py-2 text-sm font-semibold rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-600/60 transition-all hc-btn-secondary">
+                        <span id="auto-speak-icon" aria-hidden="true">🔇</span>
+                        <span>Voz Automática: <strong id="auto-speak-label">Não</strong></span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         CONTEÚDO PRINCIPAL
+         ========================================================= -->
+    <main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+        <!-- =========================================================
+             2. ALTERNADOR DE PERFIL PRINCIPAL
+             ========================================================= -->
+        <section aria-labelledby="profile-heading" class="space-y-4">
+            <div class="text-center max-w-3xl mx-auto space-y-2">
+                <h1 id="profile-heading" class="text-2xl sm:text-3xl font-bold text-brand-deep hc-accent-text">
+                    Como podemos ajudar você hoje?
+                </h1>
+                <p class="text-slate-600 text-base sm:text-lg hc-text-muted">
+                    Escolha o seu perfil abaixo. O site e a Inteligência Artificial se adaptam automaticamente às suas necessidades.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto" role="tablist" aria-label="Escolha de perfil de uso">
+                <!-- Perfil 1: PCD -->
+                <button id="profile-btn-pcd" type="button" role="tab" aria-selected="true" onclick="setProfile('pcd')"
+                    class="group text-left p-5 sm:p-6 rounded-2xl border-2 border-teal-600 bg-teal-50/70 shadow-md transition-all hover:shadow-lg flex items-start gap-4 hc-card hc-card-active">
+                    <div class="w-14 h-14 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-3xl shrink-0 shadow-sm hc-btn-primary" aria-hidden="true">
+                        🌟
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xl font-bold text-brand-deep hc-accent-text">Para Você (PCD)</span>
+                            <span id="badge-pcd" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-600 text-white hc-btn-primary">Ativo</span>
+                        </div>
+                        <p class="text-slate-700 text-sm sm:text-base hc-text-muted">
+                            Botões grandes, linguagem simples e acolhedora. Ajuda no dia a dia, estudos, organização e comunicação rápida.
+                        </p>
+                    </div>
+                </button>
+
+                <!-- Perfil 2: Pais e Cuidadores -->
+                <button id="profile-btn-pais" type="button" role="tab" aria-selected="false" onclick="setProfile('pais')"
+                    class="group text-left p-5 sm:p-6 rounded-2xl border-2 border-slate-200 bg-white shadow-sm transition-all hover:border-brand-deep hover:shadow-md flex items-start gap-4 hc-card">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-deep text-white flex items-center justify-center text-3xl shrink-0 shadow-sm hc-btn-secondary" aria-hidden="true">
+                        🤝
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xl font-bold text-brand-deep hc-accent-text">Para Pais e Cuidadores</span>
+                            <span id="badge-pais" class="hidden text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-deep text-white hc-btn-primary">Ativo</span>
+                        </div>
+                        <p class="text-slate-600 text-sm sm:text-base hc-text-muted">
+                            Orientação prática sobre rotinas, inclusão escolar, direitos, comunicação e acolhimento emocional.
+                        </p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. ASSISTENTE DE IA INTERATIVO (GEMINI API)
+             ========================================================= -->
+        <section aria-labelledby="chat-heading" class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden hc-card">
+            <!-- Cabeçalho do Chat -->
+            <div class="bg-gradient-to-r from-brand-deep to-teal-700 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3 hc-surface">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center text-2xl shrink-0" aria-hidden="true" id="chat-avatar-icon">
+                        ✨
+                    </div>
+                    <div>
+                        <h2 id="chat-heading" class="text-lg sm:text-xl font-bold leading-tight hc-accent-text">
+                            Companheira Incluir+ (Modo PCD)
+                        </h2>
+                        <p id="chat-subtitle" class="text-xs sm:text-sm text-teal-100 hc-text-muted">
+                            Respostas simples, claras e amigáveis para o seu dia a dia.
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="stopSpeaking()" id="btn-stop-speech"
+                        class="hidden px-3 py-1.5 text-sm font-bold rounded-xl bg-amber-400 text-slate-900 hover:bg-amber-300 transition-colors">
+                        ⏹ Parar voz
+                    </button>
+                    <button type="button" onclick="clearCurrentChat()" aria-label="Limpar conversa atual"
+                        class="px-3 py-1.5 text-sm font-semibold rounded-xl bg-white/15 hover:bg-white/25 text-white transition-colors hc-btn-secondary">
+                        🗑️ Nova conversa
+                    </button>
+                </div>
+            </div>
+
+            <!-- Área de Mensagens -->
+            <div id="chat-messages" class="p-4 sm:p-6 h-[400px] sm:h-[440px] overflow-y-auto space-y-4 bg-slate-50/70 chat-scroll hc-surface" role="log" aria-live="polite" aria-relevant="additions">
+                <!-- Mensagens renderizadas via JavaScript -->
+            </div>
+
+            <!-- Sugestões Rápidas (adaptadas ao perfil) -->
+            <div class="px-4 sm:px-6 py-3 bg-white border-t border-slate-200 hc-surface">
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2 hc-text-muted">
+                    Perguntas rápidas (clique para enviar):
+                </p>
+                <div id="quick-prompts" class="flex flex-wrap gap-2" role="group" aria-label="Sugestões de perguntas rápidas">
+                    <!-- Botões inseridos dinamicamente -->
+                </div>
+            </div>
+
+            <!-- Barra de Entrada (Texto + Microfone) -->
+            <form id="chat-form" onsubmit="handleChatSubmit(event)" class="p-4 sm:p-5 bg-slate-100/80 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 hc-surface">
+                <div class="relative flex-1 flex items-center gap-2">
+                    <label for="chat-input" class="sr-only">Digite sua mensagem para a Inteligência Artificial</label>
+                    <input id="chat-input" type="text" autocomplete="off"
+                        placeholder="Digite aqui sua dúvida ou use o microfone..."
+                        class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-300 bg-white text-slate-900 text-base focus:border-teal-600 focus:outline-none transition-colors hc-input">
+                    
+                    <!-- Botão de Microfone (Entrada por Voz) -->
+                    <button id="btn-mic" type="button" onclick="toggleVoiceInput()" aria-label="Falar usando o microfone" title="Falar pelo microfone"
+                        class="shrink-0 w-13 h-13 p-3.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold transition-all flex items-center justify-center hc-btn-secondary">
+                        <span id="mic-icon" class="text-xl" aria-hidden="true">🎤</span>
+                    </button>
+                </div>
+
+                <button id="btn-send" type="submit"
+                    class="px-6 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base shadow-sm transition-all flex items-center justify-center gap-2 shrink-0 hc-btn-primary">
+                    <span>Enviar</span>
+                    <span aria-hidden="true">➤</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- =========================================================
+             4. FERRAMENTAS PRÁTICAS INTEGRADAS (ABAS)
+             ========================================================= -->
+        <section aria-labelledby="tools-heading" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 id="tools-heading" class="text-2xl font-bold text-brand-deep hc-accent-text">
+                        Ferramentas Práticas de Apoio
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base hc-text-muted">
+                        Recursos rápidos prontos para usar no dia a dia.
+                    </p>
+                </div>
+
+                <!-- Navegação das Abas de Ferramentas -->
+                <div class="flex bg-slate-200/80 p-1.5 rounded-2xl gap-1.5 self-start hc-card" role="tablist" aria-label="Ferramentas práticas">
+                    <button id="tab-btn-caa" type="button" role="tab" aria-selected="true" aria-controls="panel-caa" onclick="setToolTab('caa')"
+                        class="px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all bg-white text-brand-deep shadow-sm hc-btn-primary">
+                        🗣️ Prancha Rápida (CAA)
+                    </button>
+                    <button id="tab-btn-rotina" type="button" role="tab" aria-selected="false" aria-controls="panel-rotina" onclick="setToolTab('rotina')"
+                        class="px-4 py-2.5 rounded-xl font-bold text-sm sm:text-base transition-all text-slate-700 hover:text-brand-deep hc-btn-secondary">
+                        📋 Gerador de Rotina
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAINEL 1: PRANCHA DE COMUNICAÇÃO RÁPIDA (CAA) -->
+            <div id="panel-caa" role="tabpanel" aria-labelledby="tab-btn-caa" class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-slate-200 space-y-6 hc-card">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-xl font-bold text-brand-deep hc-accent-text">Prancha de Comunicação Rápida (CAA)</h3>
+                        <p class="text-slate-600 text-sm sm:text-base hc-text-muted">
+                            Toque em qualquer botão grande abaixo para falar a frase em voz alta imediatamente.
+                        </p>
+                    </div>
+                    <div id="caa-last-spoken" class="hidden px-4 py-2 rounded-xl bg-teal-50 border border-teal-200 text-teal-900 font-bold text-sm hc-card" aria-live="polite">
+                        Falando: <span id="caa-last-text"></span>
+                    </div>
+                </div>
+
+                <!-- Grade de Botões Grandes CAA -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                    <button type="button" onclick="speakCAA('Preciso de ajuda', this)"
+                        class="caa-btn flex flex-col items-center justify-center gap-2 p-5 sm:p-6 rounded-2xl bg-red-50 hover:bg-red-100 border-2 border-red-300 text-red-900 font-bold text-lg sm:text-xl shadow-sm transition-transform active:scale-95">
+                        <span class="text-4xl sm:text-5xl" aria-hidden="true">🆘</span>
+                        <span>Preciso de ajuda</span>
+                    </button>
+
+                    <button type="button" onclick="speakCAA('Estou com sede', this)"
+                        class="caa-btn flex flex-col items-center justify-center gap-2 p-5 sm:p-6 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 text-sky-900 font-bold text-lg sm:text-xl shadow-sm transition-transform active:scale-95">
+                        <span class="text-4xl sm:text-5xl" aria-hidden="true">💧</span>
+                        <span>Estou com sede</span>
+                    </button>
+
+                    <button type="button" onclick="speakCAA('Estou com fome', this)"
+                        class="caa-btn flex flex-col items-center justify-center gap-2 p-5 sm:p-6 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-amber-900 font-bold text-lg sm:text-xl shadow-sm transition-transform active:scale-95">
+                        <span class="text-4xl sm:text-5xl" aria-hidden="true">🍽️</span>
+                        <span>Estou com fome</span>
+                    </button>
+
+                    <button type="button" onclick="speakCAA('Estou com dor', this)"
+                        class="caa-btn flex flex-col items-center justify-center gap-2 p-5 sm:p-6 rounded-2xl bg-orange-50 hover:bg-orange-100 border-2 border-orange-300 text-orange-900 font-bold text-lg sm:text-xl shadow-sm transition-transform active:scale-95">
+                        <span class="text-4xl sm:text-5xl" aria-hidden="true">🤕</span>
+                        <span>Estou com dor</span>
+                    </button>
+
+                    <button type="button" onclick="speakCAA('Quero descansar', this)"
+                        class="caa-btn flex flex-col items-center justify-center gap-2 p-5 sm:p-6 rounded-2xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-300 text-indigo-900 font-bold text-lg sm:text-xl shadow-sm transition-transform active:scale-95">
+                        <span class="text-4xl sm:text-5xl" aria-hidden="true">🛋️</span>
+                        <span>Quero descansar</span>
+                    </button>
+
+                    <button type="button" onclick="speakCAA('Sim', this)"
+                        class="caa-btn flex flex-col items-center justify-center gap-2 p-5 sm:p-6 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 text-emerald-900 font-bold text-lg sm:text-xl shadow-sm transition-transform active:scale-95">
+                        <span class="text-4xl sm:text-5xl" aria-hidden="true">✅</span>
+                        <span>Sim</span>
+                    </button>
+
+                    <button type="button" onclick="speakCAA('Não', this)"
+                        class="caa-btn flex flex-col items-center justify-center gap-2 p-5 sm:p-6 rounded-2xl bg-rose-50 hover:bg-rose-100 border-2 border-rose-300 text-rose-900 font-bold text-lg sm:text-xl shadow-sm transition-transform active:scale-95">
+                        <span class="text-4xl sm:text-5xl" aria-hidden="true">❌</span>
+                        <span>Não</span>
+                    </button>
+
+                    <button type="button" onclick="speakCAA('Obrigado', this)"
+                        class="caa-btn flex flex-col items-center justify-center gap-2 p-5 sm:p-6 rounded-2xl bg-teal-50 hover:bg-teal-100 border-2 border-teal-300 text-teal-900 font-bold text-lg sm:text-xl shadow-sm transition-transform active:scale-95">
+                        <span class="text-4xl sm:text-5xl" aria-hidden="true">🙏</span>
+                        <span>Obrigado</span>
+                    </button>
+                </div>
+
+                <!-- Frase personalizada rápida -->
+                <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row gap-3">
+                    <label for="caa-custom-input" class="sr-only">Digite uma frase personalizada para falar em voz alta</label>
+                    <input id="caa-custom-input" type="text" placeholder="Quer dizer outra coisa? Digite aqui para falar em voz alta..."
+                        class="flex-1 px-4 py-3 rounded-2xl border-2 border-slate-300 bg-slate-50 text-slate-900 focus:border-teal-600 focus:outline-none hc-input">
+                    <button type="button" onclick="speakCustomCAA()"
+                        class="px-6 py-3 rounded-2xl bg-brand-deep hover:bg-slate-800 text-white font-bold transition-colors flex items-center justify-center gap-2 hc-btn-primary">
+                        <span aria-hidden="true">🔊</span>
+                        <span>Falar frase</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PAINEL 2: GERADOR DE ROTINA INCLUSIVA (PAIS E CUIDADORES) -->
+            <div id="panel-rotina" role="tabpanel" aria-labelledby="tab-btn-rotina" class="hidden bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-slate-200 space-y-6 hc-card">
+                <div>
+                    <h3 class="text-xl font-bold text-brand-deep hc-accent-text">Gerador de Rotina Inclusiva com IA</h3>
+                    <p class="text-slate-600 text-sm sm:text-base hc-text-muted">
+                        Selecione a necessidade e o objetivo para criar um passo a passo prático, acolhedor e adaptado.
+                    </p>
+                </div>
+
+                <form id="routine-form" onsubmit="generateRoutine(event)" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="space-y-1.5">
+                        <label for="routine-need" class="block text-sm font-bold text-slate-700 hc-text-muted">
+                            Necessidade / Perfil:
+                        </label>
+                        <select id="routine-need" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 bg-slate-50 text-slate-900 font-medium focus:border-teal-600 focus:outline-none hc-input">
+                            <option value="Autismo (TEA)">Autismo (TEA)</option>
+                            <option value="Deficiência Visual">Deficiência Visual</option>
+                            <option value="Deficiência Auditiva">Deficiência Auditiva</option>
+                            <option value="Deficiência Motora">Deficiência Motora</option>
+                            <option value="Deficiência Intelectual">Deficiência Intelectual</option>
+                            <option value="TDAH / Neurodivergência">TDAH / Neurodivergência</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="routine-goal" class="block text-sm font-bold text-slate-700 hc-text-muted">
+                            Objetivo da Rotina:
+                        </label>
+                        <select id="routine-goal" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 bg-slate-50 text-slate-900 font-medium focus:border-teal-600 focus:outline-none hc-input">
+                            <option value="Rotina da manhã">Rotina da manhã</option>
+                            <option value="Hora de estudar e lição de casa">Hora de estudar e lição de casa</option>
+                            <option value="Lidar com crises e sobrecarga sensorial">Lidar com crises / sobrecarga sensorial</option>
+                            <option value="Hora de dormir e relaxamento">Hora de dormir e relaxamento</option>
+                            <option value="Adaptação e inclusão escolar">Adaptação e inclusão escolar</option>
+                            <option value="Passeios e ambientes novos">Passeios e ambientes novos</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="routine-extra" class="block text-sm font-bold text-slate-700 hc-text-muted">
+                            Detalhe opcional (ex: idade):
+                        </label>
+                        <input id="routine-extra" type="text" placeholder="Ex: 7 anos, gosta de música..."
+                            class="w-full px-4 py-3 rounded-2xl border-2 border-slate-300 bg-slate-50 text-slate-900 focus:border-teal-600 focus:outline-none hc-input">
+                    </div>
+
+                    <div class="md:col-span-3 flex justify-end pt-1">
+                        <button id="btn-generate-routine" type="submit"
+                            class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-base shadow-sm transition-all flex items-center justify-center gap-2 hc-btn-primary">
+                            <span aria-hidden="true">✨</span>
+                            <span>Gerar Rotina Adaptada</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Resultado da Rotina -->
+                <div id="routine-result-box" class="hidden rounded-2xl bg-teal-50/60 border-2 border-teal-200 p-5 sm:p-6 space-y-4 hc-card" aria-live="polite">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-teal-200 pb-3">
+                        <h4 id="routine-result-title" class="text-lg font-bold text-brand-deep hc-accent-text">
+                            Sua Rotina Personalizada
+                        </h4>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="speakRoutineResult()"
+                                class="px-3.5 py-2 rounded-xl bg-white border border-teal-300 text-teal-900 font-bold text-sm hover:bg-teal-100 transition-colors hc-btn-secondary">
+                                🔊 Ouvir rotina
+                            </button>
+                            <button type="button" onclick="copyRoutineResult()"
+                                class="px-3.5 py-2 rounded-xl bg-white border border-teal-300 text-teal-900 font-bold text-sm hover:bg-teal-100 transition-colors hc-btn-secondary">
+                                📋 Copiar texto
+                            </button>
+                        </div>
+                    </div>
+                    <div id="routine-result-content" class="text-slate-800 space-y-2 text-base leading-relaxed hc-text-muted"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-8 hc-surface">
+        <div class="max-w-6xl mx-auto px-4 text-center space-y-1.5">
+            <p class="font-bold text-brand-deep hc-accent-text">Incluir+ — Tecnologia a favor da autonomia e do acolhimento</p>
+            <p class="text-xs sm:text-sm text-slate-500 hc-text-muted">
+                As orientações da Inteligência Artificial têm caráter informativo e de apoio diário, não substituindo acompanhamento médico, terapêutico ou jurídico especializado.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <script src="script.js"></script>
+</body>
+</html>
