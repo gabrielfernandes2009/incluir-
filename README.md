@@ -1,112 +1,72 @@
-# Incluir+
+<div align="center">
+  <img src="assets/logo.png" alt="Logo do Incluir+" width="220" />
+  <h1>Incluir+</h1>
+  <p>
+    <strong>Comunicação Aumentativa e Alternativa (CAA), acessibilidade e apoio com IA para Pessoas com Deficiência (PCD), pais e cuidadores.</strong>
+  </p>
 
-<p align="center">
-  <img src="assets/logo.png" alt="Logo do Incluir+" width="220">
-</p>
+  <p>
+    <img src="https://img.shields.io/badge/Node.js-20.6%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js 20.6+" />
+    <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+    <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS" />
+    <img src="https://img.shields.io/badge/Google_Gemini_API-8E75B2?style=for-the-badge&logo=google&logoColor=white" alt="Gemini API" />
+  </p>
+</div>
 
-**Incluir+** é uma interface web acessível de apoio para Pessoas com Deficiência (PCD), pais e cuidadores. O projeto combina comunicação aumentativa e alternativa (CAA), orientação prática com Inteligência Artificial e recursos de acessibilidade visual e auditiva.
+---
 
-## Recursos
+## 📖 Sobre o Projeto
 
-- Perfis separados para PCD e para pais ou cuidadores
-- Assistente virtual integrado à API Gemini
-- Sugestões de perguntas rápidas
-- Entrada de texto e reconhecimento de voz
-- Prancha de comunicação rápida
-- Frases personalizadas com leitura em voz alta
-- Gerador de rotina adaptada
-- Controle de tamanho da fonte
-- Modo de alto contraste
-- Modo de leitura fácil
-- Leitura automática das respostas
-- Histórico independente de conversa por perfil
+O **Incluir+** é uma interface web acessível desenvolvida para apoiar **Pessoas com Deficiência (PCD)**, **pais** e **cuidadores** no dia a dia. O projeto combina recursos de **Comunicação Aumentativa e Alternativa (CAA)**, orientação prática alimentada por Inteligência Artificial e ferramentas nativas de acessibilidade visual e auditiva.
 
-## Tecnologias
+---
 
-- **HTML5:** estrutura o conteúdo e os elementos da página, como cabeçalhos, formulários, botões e áreas de conversa.
-- **CSS3:** define a aparência visual, como cores, espaçamento, tamanhos, responsividade e os modos de alto contraste e leitura fácil.
-- **JavaScript:** controla as interações do site, incluindo a troca de perfis, o chat, o microfone e a leitura em voz alta.
-- **Tailwind CSS via CDN:** fornece classes prontas para montar rapidamente a interface, facilitando a criação de layouts, espaçamentos, cores e componentes responsivos.
-- **Web Speech API:** permite utilizar recursos de voz no navegador, como reconhecer a fala do usuário e converter textos em áudio.
-- **API Gemini:** processa as mensagens enviadas e gera respostas inteligentes de acordo com o perfil selecionado.
+## ✨ Funcionalidades
 
-## Estrutura do projeto
+- 👥 **Perfis Personalizados:** Ambientes e contextos separados para PCD e para pais ou cuidadores.
+- 🤖 **Assistente Virtual com IA:** Integração com a API Gemini para respostas adaptadas ao perfil ativo.
+- ⚡ **Perguntas Rápidas:** Sugestões prontas para agilizar o início das interações.
+- 🗣️ **Prancha de Comunicação (CAA):** Acesso rápido a frases essenciais e personalizadas com leitura em voz alta.
+- 📅 **Gerador de Rotina Adaptada:** Criação assistida de rotinas estruturadas e acessíveis.
+- 🎙️ **Entrada e Saída por Voz:** Reconhecimento de fala (microfone) e leitura automática das respostas em áudio.
+- 💬 **Histórico Independente:** Conversas salvas separadamente para cada perfil durante a sessão.
+
+---
+
+## ♿ Recursos de Acessibilidade
+
+| Recurso | Descrição |
+| :--- | :--- |
+| **🔠 Tamanho da Fonte** | Controles `A-`, `A` e `A+` para diminuir, restaurar ou ampliar o texto da interface. |
+| **🌗 Alto Contraste** | Alterna para um tema de fundo preto, textos brancos e destaques em amarelo de alta visibilidade. |
+| **📖 Leitura Fácil** | Aumenta o espaçamento entre letras, palavras e linhas para reduzir a fadiga visual e facilitar a leitura. |
+| **🔊 Voz Automática** | Lê em voz alta automaticamente todas as respostas geradas pela Inteligência Artificial. |
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **HTML5:** Estrutura o conteúdo e os elementos da página, como cabeçalhos, formulários, botões e áreas de conversa.
+- **CSS3:** Define a aparência visual, como cores, espaçamento, tamanhos, responsividade e os modos de alto contraste e leitura fácil.
+- **JavaScript (ES6+):** Controla as interações do site, incluindo a troca de perfis, o chat, o microfone e a leitura em voz alta.
+- **Tailwind CSS (via CDN):** Fornece classes prontas para montar rapidamente a interface, facilitando a criação de layouts, espaçamentos, cores e componentes responsivos.
+- **Web Speech API:** Permite utilizar recursos de voz no navegador, como reconhecer a fala do usuário e converter textos em áudio.
+- **Google Gemini API:** Processa as mensagens enviadas e gera respostas inteligentes de acordo com o perfil selecionado.
+
+---
+
+## 📂 Estrutura do Projeto
 
 ```text
 incluir+/
-├── index.html
-├── styles.css
-├── script.js
 ├── assets/
-│   └── logo.png
-└── README.md
-```
-
-- `index.html`: estrutura da página e interface
-- `styles.css`: estilos personalizados e modos de acessibilidade
-- `script.js`: interação, voz, chat e integração com a IA
-
-## Como executar
-
-1. Abra o arquivo `index.html` diretamente no navegador ou sirva a pasta com um servidor local.
-
-Exemplo usando Node.js:
-
-```powershell
-npx serve .
-```
-
-Depois, acesse o endereço exibido pelo servidor, normalmente `http://localhost:3000`.
-
-## Configuração da API Gemini
-
-A integração está preparada no arquivo `script.js`:
-
-```javascript
-const apiKey = "";
-```
-
-Informe uma chave válida da API Gemini na variável `apiKey` ou disponibilize-a por um mecanismo seguro fornecido pelo ambiente em que o projeto será publicado.
-
-> Não publique chaves reais diretamente no código-fonte de um repositório público. Para produção, utilize variáveis de ambiente ou um backend intermediário.
-
-## Recursos de acessibilidade
-
-### Tamanho da fonte
-
-Use os botões `A-`, `A` e `A+` para diminuir, restaurar ou aumentar o tamanho do texto.
-
-### Alto contraste
-
-Ativa uma combinação de fundo preto, texto branco e destaques amarelos.
-
-### Leitura fácil
-
-Aumenta o espaçamento entre linhas, palavras e letras para facilitar a leitura.
-
-### Voz automática
-
-Quando ativada, solicita que as respostas geradas pela IA sejam lidas em voz alta automaticamente.
-
-## Permissões do navegador
-
-Alguns recursos podem solicitar permissão para:
-
-- Usar o microfone
-- Acessar a síntese de voz
-- Copiar conteúdo para a área de transferência
-
-Essas permissões dependem do navegador e podem ser configuradas nas opções de privacidade e segurança do site.
-
-## Observação
-
-As respostas da Inteligência Artificial são destinadas a apoio informativo e cotidiano. Elas não substituem acompanhamento médico, terapêutico, jurídico ou profissional especializado.
-
-## Melhorias futuras
-
-- Configuração segura da chave da API por backend
-- Persistência de preferências e conversas
-- Testes automatizados
-- Suporte a outros idiomas
-- Melhor visualização responsiva em dispositivos móveis
-- Integração com módulos específicos de CAA
+│   └── logo.png        # Identidade visual do projeto
+├── index.html          # Estrutura da página e interface
+├── styles.css          # Estilos personalizados e modos de acessibilidade
+├── script.js           # Interação, voz, chat e integração com a IA
+├── server.js           # Servidor Node.js e proxy seguro para a API
+├── package.json        # Configurações e scripts do projeto
+├── .env.example        # Modelo de variáveis de ambiente
+└── README.md           # Documentação do projeto

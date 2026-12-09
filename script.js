@@ -1,8 +1,7 @@
 // =========================================================
         // 1. CONFIGURAÇÃO E ESTADO GLOBAL
         // =========================================================
-        const apiKey = ""; // Fornecida automaticamente em tempo de execução
-        const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const GEMINI_URL = '/api/chat';
 
         const state = {
             fontSizePercent: 100,
@@ -162,12 +161,12 @@ Regras obrigatórias:
                 badgePcd.classList.remove('hidden');
                 badgePais.classList.add('hidden');
 
-                chatHeading.textContent = 'Companheira Incluir+ (Modo PCD)';
+                chatHeading.textContent = 'Companheira Incluir+';
                 chatSubtitle.textContent = 'Respostas simples, claras e amigáveis para o seu dia a dia.';
                 chatAvatar.textContent = '✨';
 
                 setToolTab('caa', false);
-                announceToScreenReader('Perfil alterado para Você, PCD.');
+                announceToScreenReader('Perfil alterado para Você.');
             } else {
                 btnPais.setAttribute('aria-selected', 'true');
                 btnPcd.setAttribute('aria-selected', 'false');
@@ -334,19 +333,21 @@ Regras obrigatórias:
                     const response = await fetch(GEMINI_URL, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
+                        body: JSON.stringify({
+                            contents: payload.contents,
+                            systemPrompt
+                        })
                     });
 
                     if (!response.ok) {
                         if (response.status === 429 || response.status >= 500) {
                             throw new Error(`HTTP ${response.status}`);
                         }
-                        const errData = await response.json().catch(() => ({}));
-                        throw new Error(errData.error?.message || `Erro HTTP ${response.status}`);
+                        throw new Error(`Erro HTTP ${response.status}`);
                     }
 
                     const result = await response.json();
-                    const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    const text = result?.text;
                     if (!text) {
                         throw new Error('Resposta vazia da IA.');
                     }
